@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-4">{% if mode == 'add' %}➕ Add Exam{% else %}✏️ Edit Exam{% endif %}</h3>
+
+<form method="post" enctype="multipart/form-data" class="row g-3">
+  <div class="col-md-3">
+    <label class="form-label">Day</label>
+    <input type="text" class="form-control" name="day" value="{{ exam.day if exam else '' }}" required>
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Date</label>
+    <input type="text" class="form-control" name="date" value="{{ exam.date if exam else '' }}" required>
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Time</label>
+    <input type="text" class="form-control" name="time" value="{{ exam.time if exam else '' }}" required>
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Course</label>
+    <input type="text" class="form-control" name="course" value="{{ exam.course if exam else '' }}" required>
+  </div>
+
+  <div class="col-12">
+    <label class="form-label">Students (one per line)</label>
+    <textarea class="form-control" name="students" rows="5">{{ students_text }}</textarea>
+  </div>
+
+  <div class="col-12">
+    <label class="form-label">Exam Paper (PDF/DOC/DOCX)</label>
+    <input type="file" class="form-control" name="paper">
+    {% if exam and exam.paper_filename %}
+      <small>Current: <a href="{{ url_for('uploaded_file', filename=exam.paper_filename) }}">{{ exam.paper_filename }}</a></small>
+    {% endif %}
+  </div>
+
+  <div class="col-12">
+    <button class="btn btn-primary">{% if mode == 'add' %}Add Exam{% else %}Update Exam{% endif %}</button>
+    <a href="{{ url_for('timetable') }}" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+{% endblock %}

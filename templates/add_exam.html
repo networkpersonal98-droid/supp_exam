@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>➕ Add Exam</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Day</label>
+                <input type="text" name="day" class="form-control" required placeholder="e.g. Monday">
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Date</label>
+                <input type="text" name="date" class="form-control" required placeholder="e.g. 18 Aug 2025">
+            </div>
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Time</label>
+                <input type="text" name="time" class="form-control" required placeholder="e.g. 4:00 – 6:00 PM">
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Course</label>
+            <input type="text" name="course" class="form-control" required placeholder="e.g. Precalculus">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Students (one per line)</label>
+            <textarea name="students" class="form-control" rows="6" placeholder="Enter student names, one per line"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Upload Exam Paper (PDF/DOC/DOCX)</label>
+            <input type="file" name="paper" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-success">💾 Save Exam</button>
+        <a href="{{ url_for('timetable') }}" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+</div>
+{% endblock %}
